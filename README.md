@@ -1,9 +1,9 @@
 <div align="center">
 
-<a href="https://ramiz-raja.github.io"><picture>
+<picture>
   <source media="(max-width: 767px)" srcset="assets/header-narrow.svg">
   <img src="assets/header.svg" width="100%" alt="Ramiz Raja, from Chitral, Pakistan. Software engineer working on AI, generative AI, backend development, machine learning and healthcare technology.">
-</picture></a>
+</picture>
 
 <br>
 
@@ -26,10 +26,7 @@ I come from Chitral, in the mountains of northern Pakistan, and I'm working towa
 
 <div align="center">
 
-<a href="https://ramiz-raja.github.io"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/portfolio-still.webp">
-  <img src="assets/portfolio.webp" width="100%" alt="A walk through a stadium tunnel onto the pitch, from my 3D portfolio website">
-</picture></a>
+<a href="https://ramiz-raja.github.io"><img src="assets/portfolio.webp" width="100%" alt="A walk through a stadium tunnel onto the pitch, from my 3D portfolio website"></a>
 
 **[ramiz-raja.github.io](https://ramiz-raja.github.io)**<br>
 A 3D football stadium in the browser, built with Next.js, TypeScript and Three.js
