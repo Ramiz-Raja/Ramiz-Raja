@@ -1,0 +1,47 @@
+# Redraws the contribution pictures every night, and on demand from the Actions tab.
+name: Refresh profile pictures
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency: profile
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Draw the contribution range
+        run: python scripts/activity.py "${{ github.repository_owner }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # If the snake fails, the plain calendar drawn above stays in its place.
+      - name: Draw the contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: assets/calendar.svg?color_snake=#f7c744&color_dots=#161d42,#7a5f22,#b98f2e,#d9a838,#f7c744
+
+      - name: Save what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Refresh profile pictures"
+          git pull --rebase --quiet
+          git push
